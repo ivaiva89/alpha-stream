@@ -13,15 +13,20 @@ import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { LogOut } from 'lucide-react'
 import NavItems from '@/components/NavItems'
+import { signOut } from '@/lib/actions/auth.actions'
 
-const UserDropdown = () => {
+type Props = {
+  user: User
+}
+
+const UserDropdown = ({ user }: Props) => {
   const router = useRouter()
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
+    await signOut()
     router.push('/sign-in')
   }
 
-  const user = { name: 'Iva', email: ' ivakobalava@gmail.com' }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

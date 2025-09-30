@@ -3,14 +3,18 @@ import Image from 'next/image'
 import NavItems from '@/components/NavItems'
 import UserDropdown from '@/components/UserDropdown'
 
-const Header = () => {
+type Props = {
+  user: User
+}
+
+const Header = ({ user }: Props) => {
   return (
     <header className={'sticky top-0 header'}>
       <div className={'container header-wrapper'}>
         <Link href={'/'}>
           <Image
             src="/assets/icons/logo.svg"
-            alt="Signalist logo"
+            alt="logo"
             width={240}
             height={40}
             className="h-10 w-auto cursor-pointer"
@@ -19,7 +23,7 @@ const Header = () => {
         <nav className={'hidden sm:block'}>
           <NavItems />
         </nav>
-        <UserDropdown />
+        <UserDropdown user={user} />
       </div>
     </header>
   )
