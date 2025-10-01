@@ -52,6 +52,7 @@ declare global {
     name: string
     intro: string
   }
+
   type User = {
     id: string
     name: string
@@ -81,13 +82,31 @@ declare global {
     result: FinnhubSearchResult[]
   }
 
-  type SearchCommandProps = {
-    open?: boolean
-    setOpen?: (open: boolean) => void
-    renderAs?: 'button' | 'text'
-    buttonLabel?: string
-    buttonVariant?: 'primary' | 'secondary'
-    className?: string
+  type QuoteData = {
+    c?: number
+    dp?: number
+  }
+
+  type ProfileData = {
+    name?: string
+    marketCapitalization?: number
+  }
+
+  type FinancialsData = {
+    metric?: { [key: string]: number }
+  }
+
+  type StockWithData = {
+    userId: string
+    symbol: string
+    company: string
+    addedAt: Date
+    currentPrice?: number
+    changePercent?: number
+    priceFormatted?: string
+    changeFormatted?: string
+    marketCap?: string
+    peRatio?: string
   }
 
   type MarketNewsArticle = {
@@ -112,6 +131,17 @@ declare global {
     image?: string
     category?: string
     related?: string
+  }
+
+  type Alert = {
+    id: string
+    symbol: string
+    company: string
+    alertName: string
+    currentPrice: number
+    alertType: 'upper' | 'lower'
+    threshold: number
+    changePercent?: number
   }
 }
 
