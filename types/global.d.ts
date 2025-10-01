@@ -81,6 +81,15 @@ declare global {
     result: FinnhubSearchResult[]
   }
 
+  type SearchCommandProps = {
+    open?: boolean
+    setOpen?: (open: boolean) => void
+    renderAs?: 'button' | 'text'
+    buttonLabel?: string
+    buttonVariant?: 'primary' | 'secondary'
+    className?: string
+  }
+
   type MarketNewsArticle = {
     id: number
     headline: string

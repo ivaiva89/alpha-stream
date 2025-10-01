@@ -17,9 +17,10 @@ import { signOut } from '@/lib/actions/auth.actions'
 
 type Props = {
   user: User
+  initialStocks: StockWithWatchlistStatus[]
 }
 
-const UserDropdown = ({ user }: Props) => {
+const UserDropdown = ({ user, initialStocks }: Props) => {
   const router = useRouter()
 
   const handleSignOut = async () => {
@@ -82,7 +83,7 @@ const UserDropdown = ({ user }: Props) => {
         </DropdownMenuItem>
         <DropdownMenuSeparator className={'hidden sm:block bg-gray-600'} />
         <nav className={'sm:hidden'}>
-          <NavItems />
+          <NavItems initialStocks={initialStocks} />
         </nav>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -114,6 +114,83 @@ export const TOP_STORIES_WIDGET_CONFIG = {
   height: '600',
 }
 
+export const ALERT_TYPE_OPTIONS = [
+  { value: 'upper', label: 'Upper' },
+  { value: 'lower', label: 'Lower' },
+]
+
+export const SYMBOL_INFO_WIDGET_CONFIG = (symbol: string) => ({
+  symbol: symbol.toUpperCase(),
+  colorTheme: 'dark',
+  isTransparent: true,
+  locale: 'en',
+  width: '100%',
+  height: 170,
+})
+
+export const CANDLE_CHART_WIDGET_CONFIG = (symbol: string) => ({
+  allow_symbol_change: false,
+  calendar: false,
+  details: true,
+  hide_side_toolbar: true,
+  hide_top_toolbar: false,
+  hide_legend: false,
+  hide_volume: false,
+  hotlist: false,
+  interval: 'D',
+  locale: 'en',
+  save_image: false,
+  style: 1,
+  symbol: symbol.toUpperCase(),
+  theme: 'dark',
+  timezone: 'Etc/UTC',
+  backgroundColor: '#141414',
+  gridColor: '#141414',
+  watchlist: [],
+  withdateranges: false,
+  compareSymbols: [],
+  studies: [],
+  width: '100%',
+  height: 600,
+})
+
+export const BASELINE_WIDGET_CONFIG = (symbol: string) => ({
+  allow_symbol_change: false,
+  calendar: false,
+  details: false,
+  hide_side_toolbar: true,
+  hide_top_toolbar: false,
+  hide_legend: false,
+  hide_volume: false,
+  hotlist: false,
+  interval: 'D',
+  locale: 'en',
+  save_image: false,
+  style: 10,
+  symbol: symbol.toUpperCase(),
+  theme: 'dark',
+  timezone: 'Etc/UTC',
+  backgroundColor: '#141414',
+  gridColor: '#141414',
+  watchlist: [],
+  withdateranges: false,
+  compareSymbols: [],
+  studies: [],
+  width: '100%',
+  height: 600,
+})
+
+export const TECHNICAL_ANALYSIS_WIDGET_CONFIG = (symbol: string) => ({
+  symbol: symbol.toUpperCase(),
+  colorTheme: 'dark',
+  isTransparent: 'true',
+  locale: 'en',
+  width: '100%',
+  height: 400,
+  interval: '1h',
+  largeChartUrl: '',
+})
+
 export const MARKET_DATA_WIDGET_CONFIG = {
   title: 'Stocks',
   width: '100%',
